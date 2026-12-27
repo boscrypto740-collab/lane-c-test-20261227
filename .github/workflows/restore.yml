@@ -1,0 +1,19 @@
+name: restore
+on: workflow_dispatch
+permissions: contents: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: a
+        with: {path: ca, key: lane-c-prt-v1}
+      - uses: actions/cache/restore@v4
+        id: b
+        with: {path: cb, key: lane-c-ic-v1}
+      - uses: actions/cache/restore@v4
+        id: d
+        with: {path: cd, key: lane-c-reusable-v1}
+      - run: |
+          echo "prt_hit=${{ steps.a.outputs.cache-hit }} ic_hit=${{ steps.b.outputs.cache-hit }} reusable_hit=${{ steps.d.outputs.cache-hit }}"
+          cat ca/f.txt cb/f.txt cd/f.txt 2>/dev/null || true
