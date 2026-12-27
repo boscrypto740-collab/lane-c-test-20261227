@@ -1,7 +1,0 @@
-name: caller
-on: workflow_dispatch
-permissions: contents: read
-cache-mode: read
-jobs:
-  call:
-    uses: ./.github/workflows/reusable.yml
